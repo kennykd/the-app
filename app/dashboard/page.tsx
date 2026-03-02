@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { adminAuth } from "@/lib/firebase-admin";
+import { adminAuth } from "@/lib/firebase/firebase-admin";
 import LogoutButton from "@/components/ui/logout-button";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default async function DashboardPage() {
@@ -54,6 +56,17 @@ export default async function DashboardPage() {
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">Successfully login using firebase auth</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-sm md:col-span-2 lg:col-span-1">
+            <CardHeader>
+              <CardTitle>Create Todo</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Button asChild className="w-full">
+                <Link href="/task/new">Go to Create Todo</Link>
+              </Button>
             </CardContent>
           </Card>
         </div>
