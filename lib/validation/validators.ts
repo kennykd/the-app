@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import type { CreateTask } from '@/types/task';
+import type { CreateToDo } from '@/types/todo';
 
 // Define validation schema using Zod
-const taskSchema = z.object({
+const todoSchema = z.object({
   title: z.string()
     .min(1, 'Title is required')
     .max(200, 'Title too long'),
@@ -16,7 +16,7 @@ const taskSchema = z.object({
 
 interface ValidationSuccess {
   success: true;
-  data: CreateTask;
+  data: CreateToDo;
 }
 
 interface ValidationFailure {
@@ -29,12 +29,12 @@ interface ValidationFailure {
 
 type ValidationResult = ValidationSuccess | ValidationFailure;
 
-export function validateTaskInput(data: unknown): ValidationResult {
+export function validateToDoInput(data: unknown): ValidationResult {
   try {
-    console.log('Validating task input...');
+    console.log('Validating todo input...');
     
     // Parse and validate
-    const validated = taskSchema.parse(data);
+    const validated = todoSchema.parse(data);
     
     console.log('Validation passed');
     

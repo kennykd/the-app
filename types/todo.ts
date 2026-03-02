@@ -1,4 +1,4 @@
-export interface Task {
+export interface ToDo {
 	id: string;
 	title: string;
 	description?: string;
@@ -7,7 +7,7 @@ export interface Task {
 	updatedAt: Date;
 }
 
-export interface CreateTask {
+export interface CreateToDo {
   title: string;
   description?: string;
   completed: boolean;
@@ -15,13 +15,13 @@ export interface CreateTask {
   updatedAt: Date;
 }
 
-export interface DeleteTask {
+export interface DeleteToDo {
   id: string;
 }
 
-export interface TaskResponse {
-	messsage: string;
-	task: Task;
+export interface ToDoResponse {
+	message: string;
+	task: ToDo;
 }
 
 export interface ErrorResponse {
