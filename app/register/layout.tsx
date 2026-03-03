@@ -7,7 +7,7 @@ export default async function RegisterLayout({
   children: React.ReactNode;
 }) {
   const session = await getSession();
-  if (session) redirect("/dashboard");
+  // if (session) redirect("/dashboard");
 
   return <>{children}</>;
 }
